@@ -1199,6 +1199,9 @@ importers:
       '@scalar/helpers':
         specifier: workspace:*
         version: link:../helpers
+      '@scalar/i18n':
+        specifier: workspace:*
+        version: link:../i18n
       '@scalar/icons':
         specifier: workspace:*
         version: link:../icons

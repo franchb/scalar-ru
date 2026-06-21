@@ -319,6 +319,7 @@
     "@headlessui/vue": "catalog:*",
     "@scalar/components": "workspace:*",
     "@scalar/helpers": "workspace:*",
+    "@scalar/i18n": "workspace:*",
     "@scalar/icons": "workspace:*",
     "@scalar/json-magic": "workspace:*",
     "@scalar/oas-utils": "workspace:*",
