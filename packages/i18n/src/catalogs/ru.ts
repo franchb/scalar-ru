@@ -92,4 +92,9 @@ export const ru: LocaleCatalog = {
   'client.validation.dateTime': 'Введите корректные дату и время в формате RFC 3339 (например, 2024-03-20T13:45:30Z)',
   'client.validation.email': 'Введите корректный адрес электронной почты (например, user@example.com)',
   'client.validation.uri': 'Введите корректный URI (например, https://example.com)',
+  'components.search.search': 'Поиск по тексту',
+  'components.search.find': 'Найти...',
+  'components.search.previousMatch': 'Предыдущее совпадение',
+  'components.search.nextMatch': 'Следующее совпадение',
+  'components.search.closeSearch': 'Закрыть поиск',
 }

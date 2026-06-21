@@ -93,4 +93,9 @@ export const en = {
   'client.validation.dateTime': 'Please enter a valid date and time in RFC 3339 format (e.g., 2024-03-20T13:45:30Z)',
   'client.validation.email': 'Please enter a valid email address (e.g., user@example.com)',
   'client.validation.uri': 'Please enter a valid URI (e.g., https://example.com)',
+  'components.search.search': 'Search in text',
+  'components.search.find': 'Find...',
+  'components.search.previousMatch': 'Previous match',
+  'components.search.nextMatch': 'Next match',
+  'components.search.closeSearch': 'Close search',
 } satisfies Messages
