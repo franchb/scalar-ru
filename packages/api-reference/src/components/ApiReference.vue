@@ -21,6 +21,10 @@ import { addScalarClassesToHeadless } from '@scalar/components/helpers'
 import { ScalarSidebarFooter } from '@scalar/components/sidebar'
 import { slugify } from '@scalar/helpers/string/slugify'
 import { isLocalUrl } from '@scalar/helpers/url/is-local-url'
+import { en } from '@scalar/i18n/catalogs/en'
+import { ru } from '@scalar/i18n/catalogs/ru'
+import { createI18n } from '@scalar/i18n/core'
+import { provideI18n } from '@scalar/i18n/vue'
 import { apiReferenceConfigurationSchema } from '@scalar/schemas/api-reference'
 import {
   createSidebarState,
@@ -268,6 +272,14 @@ const pluginManager = createPluginManager({
   ),
 })
 provide(PLUGIN_MANAGER_SYMBOL, pluginManager)
+
+// UI language for Scalar chrome. Reactive: the getter re-reads the active config
+// so switching locale re-renders translated strings.
+const i18n = createI18n({
+  locale: () => mergedConfig.value.locale ?? 'en',
+  messages: { en, ru },
+})
+provideI18n(i18n)
 
 pluginManager.notifyInit(mergedConfig.value)
 
