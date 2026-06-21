@@ -3,6 +3,7 @@ import { OperationCodeSample } from '@scalar/api-client/blocks/operation-code-sa
 import { ScalarErrorBoundary } from '@scalar/components/error-boundary'
 import { ScalarIconButton } from '@scalar/components/icon-button'
 import { ScalarMarkdown } from '@scalar/components/markdown'
+import { useI18n } from '@scalar/i18n/vue'
 import {
   ScalarIconCopy,
   ScalarIconPlay,
@@ -102,6 +103,7 @@ const requestBodyCompositionSelectionKey = computed(() =>
 provide(REQUEST_BODY_COMPOSITION_INDEX_SYMBOL, requestBodyCompositionSelection)
 
 const { copyToClipboard } = useClipboard()
+const { t } = useI18n()
 </script>
 <template>
   <SectionAccordion
@@ -198,7 +200,7 @@ const { copyToClipboard } = useClipboard()
       #description>
       <ScalarMarkdown
         :anchorPrefix="id"
-        aria-label="Operation Description"
+        :aria-label="t('operation.description')"
         role="group"
         transformType="heading"
         :value="operation.description"

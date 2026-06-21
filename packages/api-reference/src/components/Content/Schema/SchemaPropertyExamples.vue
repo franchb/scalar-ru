@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ScalarIcon } from '@scalar/components/icon'
 import { isObject } from '@scalar/helpers/object/is-object'
+import { useI18n } from '@scalar/i18n/vue'
 import { useClipboard } from '@scalar/use-hooks/useClipboard'
 import { computed } from 'vue'
 
@@ -14,6 +15,7 @@ const { examples, example } = defineProps<{
 }>()
 
 const { copyToClipboard } = useClipboard()
+const { t } = useI18n()
 
 // `null` is a meaningful example value for nullable schemas, so only treat
 // `undefined` as "not provided".
@@ -32,7 +34,9 @@ const hasMultipleExamples = computed(
 )
 
 const multipleExamplesLabel = computed(() =>
-  Object.keys(normalizedExamples.value).length === 1 ? 'Example' : 'Examples',
+  Object.keys(normalizedExamples.value).length === 1
+    ? t('schema.example')
+    : t('schema.examples'),
 )
 
 /**
@@ -55,7 +59,9 @@ function unwrapExampleObject(value: unknown): unknown {
   <!-- single example (deprecated) -->
   <template v-if="hasSingleExample">
     <div class="property-example">
-      <LinkButton class="decoration-dotted">Example</LinkButton>
+      <LinkButton class="decoration-dotted">{{
+        t('schema.example')
+      }}</LinkButton>
       <div class="property-example-value-list">
         <button
           class="property-example-value group"

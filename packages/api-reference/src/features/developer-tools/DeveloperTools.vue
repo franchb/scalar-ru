@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { isLocalUrl } from '@scalar/helpers/url/is-local-url'
+import { useI18n } from '@scalar/i18n/vue'
 import type {
   ApiReferenceConfiguration,
   ExternalUrls,
@@ -20,6 +21,8 @@ const { configuration, externalUrls } = defineProps<{
 
 const overrides = defineModel<Partial<ApiReferenceConfiguration>>('overrides')
 
+const { t } = useI18n()
+
 const showDeveloperTools = computed<boolean>(() => {
   if (configuration?.showDeveloperTools === 'always') {
     return true
@@ -39,7 +42,7 @@ const showDeveloperTools = computed<boolean>(() => {
 <template>
   <header
     v-if="showDeveloperTools"
-    aria-label="Developer Tools"
+    :aria-label="t('developerTools.label')"
     class="api-reference-toolbar bg-b-1 relative z-1 flex h-10 justify-center border-b px-15">
     <div
       class="-mx-2 flex max-w-(--refs-content-max-width) flex-1 items-center">

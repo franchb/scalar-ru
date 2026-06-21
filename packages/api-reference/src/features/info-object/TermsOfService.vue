@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconScroll } from '@scalar/icons'
 import type { InfoObject } from '@scalar/workspace-store/schemas/v3.1/strict/openapi-document'
 
 defineProps<{
   value?: InfoObject['termsOfService']
 }>()
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -19,7 +22,7 @@ defineProps<{
         <ScalarIconScroll
           weight="bold"
           class="size-3 text-current" />
-        <span class="ml-1 empty:hidden">Terms of Service</span>
+        <span class="ml-1 empty:hidden">{{ t('common.termsOfService') }}</span>
       </a>
     </div>
   </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ScalarIconButton } from '@scalar/components/icon-button'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconX } from '@scalar/icons'
 import type {
   ApiReferenceConfigurationWithSource,
@@ -17,6 +18,7 @@ defineProps<{
 }>()
 
 const agentContext = useAgentContext()
+const { t } = useI18n()
 
 const AgentScalarChatInterface = defineAsyncComponent(
   async () => import('./AgentScalarChatInterface.vue'),
@@ -58,7 +60,7 @@ const AgentScalarChatInterface = defineAsyncComponent(
       <ScalarIconButton
         class="agent-scalar-exit-button absolute top-2 right-2"
         :icon="ScalarIconX"
-        label="Close Client"
+        :label="t('agent.close')"
         weight="bold"
         @click="agentContext?.closeAgent()" />
     </div>

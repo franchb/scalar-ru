@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ScalarMarkdown } from '@scalar/components/markdown'
+import { useI18n } from '@scalar/i18n/vue'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
 import { getResolvedRef } from '@scalar/workspace-store/helpers/get-resolved-ref'
 import type {
@@ -32,6 +33,8 @@ const { requestBody, options, document } = defineProps<{
     expandAllSchemaProperties: boolean | undefined
   }
 }>()
+
+const { t } = useI18n()
 
 /**
  * The maximum number of properties to show in the request body schema.
@@ -130,7 +133,7 @@ const shouldRenderRequestBody = computed(
 <template>
   <div
     v-if="requestBody && shouldRenderRequestBody"
-    aria-label="Request Body"
+    :aria-label="t('operation.requestBody')"
     class="request-body"
     role="group">
     <div class="request-body-header">

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ScalarMarkdown } from '@scalar/components/markdown'
+import { useI18n } from '@scalar/i18n/vue'
 import type { ApiReferenceConfigurationRaw } from '@scalar/types/api-reference'
 import type { AsyncApiDocument } from '@scalar/types/asyncapi/3.1'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
@@ -54,6 +55,7 @@ const {
 }>()
 
 const headerId = useId()
+const { t } = useI18n()
 
 /**
  * Resolve the channel from the document so we can read its description.
@@ -131,7 +133,7 @@ const operations = computed(() =>
       :eventBus="eventBus"
       :options="parameterListOptions"
       :parameters="parameters">
-      <template #title>Parameters</template>
+      <template #title>{{ t('asyncapi.parameters') }}</template>
     </ParameterList>
     <Operation
       v-for="operation in operations"
@@ -174,7 +176,7 @@ const operations = computed(() =>
           :eventBus="eventBus"
           :options="parameterListOptions"
           :parameters="parameters">
-          <template #title>Parameters</template>
+          <template #title>{{ t('asyncapi.parameters') }}</template>
         </ParameterList>
         <Operation
           v-for="operation in operations"
