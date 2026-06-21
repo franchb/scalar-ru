@@ -10,4 +10,17 @@ export const ru: LocaleCatalog = {
   'operation.responses': 'Ответы',
   'operation.headers.show': 'Показать заголовки',
   'operation.headers.hide': 'Скрыть заголовки',
+  'search.label': 'Поиск',
+  'search.placeholder': 'Поиск...',
+  'search.noResults': 'Нет результатов',
+  'search.entry.heading': 'Заголовок',
+  'search.entry.operation': 'Операция',
+  'search.entry.tag': 'Тег',
+  'search.entry.webhook': 'Веб-хук',
+  'search.aria.modal': 'Поиск по справочнику',
+  'search.aria.results': 'Результаты поиска по справочнику',
+  'search.nav.navigate': 'Навигация',
+  'search.nav.select': 'Выбрать',
+  'search.nav.instructions':
+    'Нажимайте стрелки вверх и вниз для навигации, Enter — для выбора, начните вводить текст для фильтрации результатов',
 }
