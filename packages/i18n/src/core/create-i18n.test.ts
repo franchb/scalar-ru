@@ -46,4 +46,28 @@ describe('create-i18n', () => {
     })
     expect(t('a.min', { min: 42 })).toBe('At least 42, {unknown}')
   })
+
+  const plural = {
+    en: { 'a.results': { one: '{count} result', other: '{count} results' } },
+    ru: {
+      'a.results': {
+        one: '{count} результат',
+        few: '{count} результата',
+        many: '{count} результатов',
+      },
+    },
+  }
+
+  it('selects English plural forms by count', () => {
+    const { t } = createI18n({ locale: 'en', messages: plural })
+    expect(t('a.results', { count: 1 })).toBe('1 result')
+    expect(t('a.results', { count: 5 })).toBe('5 results')
+  })
+
+  it('selects Russian plural forms (one/few/many) by count', () => {
+    const { t } = createI18n({ locale: 'ru', messages: plural })
+    expect(t('a.results', { count: 1 })).toBe('1 результат')
+    expect(t('a.results', { count: 3 })).toBe('3 результата')
+    expect(t('a.results', { count: 5 })).toBe('5 результатов')
+  })
 })
