@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/vue'
 import { ScalarIcon } from '@scalar/components/icon'
+import { useI18n } from '@scalar/i18n/vue'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
 import { getResolvedRef } from '@scalar/workspace-store/helpers/get-resolved-ref'
 import type {
@@ -9,6 +10,8 @@ import type {
 } from '@scalar/workspace-store/schemas/v3.1/strict/openapi-document'
 
 import Header from './Header.vue'
+
+const { t } = useI18n()
 
 const { headers, breadcrumb } = defineProps<{
   headers: Record<string, HeaderObject>
@@ -39,8 +42,8 @@ const { headers, breadcrumb } = defineProps<{
             :class="{ 'headers-card-title-icon--open': open }"
             icon="Add"
             size="sm" />
-          <template v-if="open"> Hide Headers </template>
-          <template v-else> Show Headers </template>
+          <template v-if="open">{{ t('operation.headers.hide') }}</template>
+          <template v-else>{{ t('operation.headers.show') }}</template>
         </DisclosureButton>
         <DisclosurePanel>
           <template

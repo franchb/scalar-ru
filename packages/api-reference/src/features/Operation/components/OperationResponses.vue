@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from '@scalar/i18n/vue'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
 import { getResolvedRef } from '@scalar/workspace-store/helpers/get-resolved-ref'
 import type {
@@ -9,6 +10,8 @@ import type {
 import type { OperationProps } from '@/features/Operation/Operation.vue'
 
 import ParameterListItem from './ParameterListItem.vue'
+
+const { t } = useI18n()
 
 const { responses } = defineProps<{
   responses: OperationObject['responses']
@@ -30,9 +33,11 @@ const { responses } = defineProps<{
   <div
     v-if="Object.keys(responses ?? {}).length"
     class="mt-6">
-    <div class="text-c-1 mt-3 mb-3 leading-[1.45] font-medium">Responses</div>
+    <div class="text-c-1 mt-3 mb-3 leading-[1.45] font-medium">
+      {{ t('operation.responses') }}
+    </div>
     <ul
-      aria-label="Responses"
+      :aria-label="t('operation.responses')"
       class="mb-3 list-none p-0 text-sm">
       <ParameterListItem
         v-for="(response, status) in responses"
