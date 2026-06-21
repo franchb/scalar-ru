@@ -30,4 +30,20 @@ describe('create-i18n', () => {
     const { t } = createI18n({ locale: 'ru', messages })
     expect(t('a.missing')).toBe('a.missing')
   })
+
+  it('interpolates named placeholders', () => {
+    const { t } = createI18n({
+      locale: 'en',
+      messages: { en: { 'a.hello': 'Hello, {name}!' } },
+    })
+    expect(t('a.hello', { name: 'Ada' })).toBe('Hello, Ada!')
+  })
+
+  it('stringifies numeric params and leaves unknown placeholders intact', () => {
+    const { t } = createI18n({
+      locale: 'en',
+      messages: { en: { 'a.min': 'At least {min}, {unknown}' } },
+    })
+    expect(t('a.min', { min: 42 })).toBe('At least 42, {unknown}')
+  })
 })
