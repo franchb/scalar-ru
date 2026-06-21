@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { ScalarIconButton } from '@scalar/components/icon-button'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconCopy, ScalarIconInfo } from '@scalar/icons'
 import { useClipboard } from '@scalar/use-hooks/useClipboard'
 
@@ -8,6 +9,7 @@ import ApiReferenceToolbarPopover from './ApiReferenceToolbarPopover.vue'
 const CONFIG_SETTING = 'showDeveloperTools: "never"'
 
 const { copyToClipboard } = useClipboard()
+const { t } = useI18n()
 </script>
 <template>
   <ApiReferenceToolbarPopover
@@ -35,7 +37,7 @@ const { copyToClipboard } = useClipboard()
           <ScalarIconButton
             class="-m-1 p-1.25"
             :icon="ScalarIconCopy"
-            label="Copy link to clipboard"
+            :label="t('nav.copyLinkToClipboard')"
             size="sm"
             @click="copyToClipboard(CONFIG_SETTING)" />
         </div>
