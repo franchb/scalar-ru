@@ -96,6 +96,7 @@ const activeDescendantId = computed(() => {
         aria-autocomplete="list"
         :aria-controls="listboxId"
         :aria-describedby="instructionsId"
+        :placeholder="t('search.placeholder')"
         role="combobox"
         @blur="selectedIndex = undefined"
         @keydown.down.stop.prevent="navigateSearchResults('down')"
