@@ -24,4 +24,6 @@ export const ru: LocaleCatalog = {
   'search.nav.instructions':
     'Нажимайте стрелки вверх и вниз для навигации, Enter — для выбора, начните вводить текст для фильтрации результатов',
   'auth.title': 'Аутентификация',
+  'download.openapi': 'Скачать документ OpenAPI',
+  'download.asyncapi': 'Скачать документ AsyncAPI',
 }

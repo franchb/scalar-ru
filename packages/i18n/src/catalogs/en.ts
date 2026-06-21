@@ -26,4 +26,6 @@ export const en = {
   'search.nav.select': 'Select',
   'search.nav.instructions': 'Press up arrow / down arrow to navigate, enter to select, type to filter results',
   'auth.title': 'Authentication',
+  'download.openapi': 'Download OpenAPI Document',
+  'download.asyncapi': 'Download AsyncAPI Document',
 } satisfies Messages

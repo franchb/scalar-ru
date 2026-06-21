@@ -1,4 +1,7 @@
 import { mockEventBus } from '@scalar/api-client/v2/helpers/test-utils'
+import { ru } from '@scalar/i18n/catalogs/ru'
+import { createI18n } from '@scalar/i18n/core'
+import { I18N_SYMBOL } from '@scalar/i18n/vue'
 import { apiReferenceConfigurationWithSourceSchema } from '@scalar/schemas/api-reference'
 import { mount } from '@vue/test-utils'
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -230,6 +233,43 @@ describe('DownloadLink', () => {
 
       const button = wrapper.find('.download-button')
       expect(button.attributes('type')).toBe('button')
+    })
+  })
+
+  describe('Russian locale', () => {
+    const i18n = createI18n({ locale: 'ru', messages: { ru } })
+    const globalProvide = {
+      global: {
+        provide: {
+          [I18N_SYMBOL as unknown as string]: i18n,
+        },
+      },
+    }
+
+    it('renders Russian label for AsyncAPI document type', () => {
+      const wrapper = mount(DownloadLink, {
+        props: {
+          eventBus: mockEventBus,
+          documentDownloadType: 'json',
+          documentType: 'asyncapi',
+        },
+        ...globalProvide,
+      })
+
+      expect(wrapper.find('.download-button span').text()).toBe('Скачать документ AsyncAPI')
+    })
+
+    it('renders Russian label for OpenAPI document type', () => {
+      const wrapper = mount(DownloadLink, {
+        props: {
+          eventBus: mockEventBus,
+          documentDownloadType: 'json',
+          documentType: 'openapi',
+        },
+        ...globalProvide,
+      })
+
+      expect(wrapper.find('.download-button span').text()).toBe('Скачать документ OpenAPI')
     })
   })
 
