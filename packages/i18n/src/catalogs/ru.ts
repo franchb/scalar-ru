@@ -72,4 +72,8 @@ export const ru: LocaleCatalog = {
   'schema.examples': 'Примеры',
   'schema.showSchema': 'Показать схему',
   'asyncapi.parameters': 'Параметры',
+  'client.addressBar.placeholder': 'Введите URL',
+  'client.addressBar.path': 'Путь',
+  'client.copyUrl': 'Скопировать URL',
+  'client.send': 'Отправить',
 }

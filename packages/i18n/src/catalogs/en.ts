@@ -74,4 +74,8 @@ export const en = {
   'schema.examples': 'Examples',
   'schema.showSchema': 'Show Schema',
   'asyncapi.parameters': 'Parameters',
+  'client.addressBar.placeholder': 'Enter a URL',
+  'client.addressBar.path': 'Path',
+  'client.copyUrl': 'Copy URL',
+  'client.send': 'Send',
 } satisfies Messages

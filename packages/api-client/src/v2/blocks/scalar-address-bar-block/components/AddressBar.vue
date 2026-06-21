@@ -40,6 +40,7 @@ import { getSelector } from '@scalar/helpers/dom/get-selector'
 import { REQUEST_METHODS } from '@scalar/helpers/http/http-info'
 import type { HttpMethod as HttpMethodType } from '@scalar/helpers/http/http-methods'
 import { extractServerFromPath } from '@scalar/helpers/url/extract-server-from-path'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconCopy, ScalarIconWarningCircle } from '@scalar/icons'
 import { EditorView } from '@scalar/use-codemirror'
 import type {
@@ -91,6 +92,8 @@ const emit = defineEmits<{
   /** Select a request history item by index */
   (e: 'select:history:item', payload: { index: number }): void
 }>()
+
+const { t } = useI18n()
 
 // ───────────────────────────────────────────────────────────────────
 // Template refs & reactive state
@@ -480,7 +483,7 @@ defineExpose({
         <CodeInput
           ref="addressBarRef"
           alwaysEmitChange
-          aria-label="Path"
+          :aria-label="t('client.addressBar.path')"
           class="ml-1 min-w-fit pl-px outline-none"
           disableCloseBrackets
           :disabled="layout === 'modal'"
@@ -492,7 +495,7 @@ defineExpose({
           importCurl
           :layout="layout"
           :modelValue="path"
-          :placeholder="server ? '' : 'Enter a URL'"
+          :placeholder="server ? '' : t('client.addressBar.placeholder')"
           server
           @blur="handlePathBlur"
           @keydown.delete="handlePathBackspace"
@@ -507,7 +510,7 @@ defineExpose({
         variant="ghost"
         @click="requestCopyUrl">
         <ScalarIconCopy />
-        <span class="sr-only">Copy URL</span>
+        <span class="sr-only">{{ t('client.copyUrl') }}</span>
       </ScalarButton>
 
       <AddressBarHistory
@@ -545,7 +548,7 @@ defineExpose({
             class="relative shrink-0 fill-current"
             icon="Play"
             size="xs" />
-          <span class="text-xxs flex">Send</span>
+          <span class="text-xxs flex">{{ t('client.send') }}</span>
         </span>
         <span class="sr-only">
           Send {{ method }} request to {{ server?.url ?? '' }}{{ path }}
@@ -572,7 +575,7 @@ defineExpose({
         variant="ghost"
         @click="requestCopyUrl">
         <ScalarIconCopy />
-        <span class="sr-only">Copy URL</span>
+        <span class="sr-only">{{ t('client.copyUrl') }}</span>
       </ScalarButton>
       <ScalarButton
         ref="mobileSendButtonRef"
@@ -587,7 +590,7 @@ defineExpose({
             class="relative shrink-0 fill-current"
             icon="Play"
             size="xs" />
-          <span class="text-xxs">Send</span>
+          <span class="text-xxs">{{ t('client.send') }}</span>
         </span>
         <span class="sr-only">
           Send {{ method }} request to {{ server?.url ?? '' }}{{ path }}
