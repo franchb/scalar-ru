@@ -84,4 +84,12 @@ export const ru: LocaleCatalog = {
   'client.operationSettings': 'Настройки операции',
   'client.response': 'Ответ',
   'client.request.selectFile': 'Выбрать файл',
+  'client.validation.number': 'Значение должно быть числом (например, 42.5)',
+  'client.validation.integer': 'Значение должно быть целым числом (например, 42)',
+  'client.validation.min': 'Значение должно быть не меньше {min}',
+  'client.validation.max': 'Значение должно быть не больше {max}',
+  'client.validation.date': 'Введите корректную дату в формате ГГГГ-ММ-ДД (например, 2024-03-20)',
+  'client.validation.dateTime': 'Введите корректные дату и время в формате RFC 3339 (например, 2024-03-20T13:45:30Z)',
+  'client.validation.email': 'Введите корректный адрес электронной почты (например, user@example.com)',
+  'client.validation.uri': 'Введите корректный URI (например, https://example.com)',
 }

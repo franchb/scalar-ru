@@ -85,4 +85,12 @@ export const en = {
   'client.operationSettings': 'Operation settings',
   'client.response': 'Response',
   'client.request.selectFile': 'Select File',
+  'client.validation.number': 'Value must be a number (e.g., 42.5)',
+  'client.validation.integer': 'Value must be a whole number (e.g., 42)',
+  'client.validation.min': 'Value must be {min} or greater',
+  'client.validation.max': 'Value must be {max} or less',
+  'client.validation.date': 'Please enter a valid date in YYYY-MM-DD format (e.g., 2024-03-20)',
+  'client.validation.dateTime': 'Please enter a valid date and time in RFC 3339 format (e.g., 2024-03-20T13:45:30Z)',
+  'client.validation.email': 'Please enter a valid email address (e.g., user@example.com)',
+  'client.validation.uri': 'Please enter a valid URI (e.g., https://example.com)',
 } satisfies Messages

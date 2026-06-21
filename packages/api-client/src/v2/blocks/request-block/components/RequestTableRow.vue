@@ -147,7 +147,7 @@ const typeValue = computed(() =>
 )
 
 const validationResult = computed(() =>
-  validateParameter(data.schema, value.value),
+  validateParameter(data.schema, value.value, t),
 )
 
 /** Handle row updates while preserving existing properties */
