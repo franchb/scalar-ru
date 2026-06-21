@@ -13,6 +13,7 @@ export type ApiClientOptions = Partial<
     | 'baseServerURL'
     | 'hideClientButton'
     | 'hiddenClients'
+    | 'locale'
     | 'oauth2RedirectUri'
     | 'proxyUrl'
     | 'servers'

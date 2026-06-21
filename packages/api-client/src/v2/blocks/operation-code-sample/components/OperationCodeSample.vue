@@ -127,6 +127,7 @@ import { ScalarCombobox } from '@scalar/components/combobox'
 import { ScalarVirtualText } from '@scalar/components/virtual-text'
 import { freezeElement } from '@scalar/helpers/dom/freeze-element'
 import type { HttpMethod as HttpMethodType } from '@scalar/helpers/http/http-methods'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconCaretDown } from '@scalar/icons'
 import { type WorkspaceEventBus } from '@scalar/workspace-store/events'
 import { getResolvedRef } from '@scalar/workspace-store/helpers/get-resolved-ref'
@@ -182,6 +183,8 @@ defineSlots<{
   header: () => unknown
   footer: ({ exampleName }: { exampleName: string }) => unknown
 }>()
+
+const { t } = useI18n()
 
 /** Grab the examples for the given content type */
 const requestBodyExamples = computed(() => {
@@ -419,6 +422,14 @@ const id = useId()
           v-else
           containerClass="custom-scroll scalar-code-block border rounded-b flex flex-1 max-h-screen"
           contentClass="language-plaintext whitespace-pre font-code text-base p-2"
+          :labels="{
+            search: t('components.search.search'),
+            find: t('components.search.find'),
+            noResults: t('search.noResults'),
+            previousMatch: t('components.search.previousMatch'),
+            nextMatch: t('components.search.nextMatch'),
+            closeSearch: t('components.search.closeSearch'),
+          }"
           :lineHeight="20"
           :text="generatedCode" />
       </div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ScalarSearchResultItem } from '@scalar/components/search-results'
+import { useI18n } from '@scalar/i18n/vue'
 import {
   ScalarIconBracketsCurly,
   ScalarIconTag,
@@ -24,6 +25,8 @@ const { modelsSectionLabel = DEFAULT_MODELS_SECTION_LABEL } = defineProps<{
   modelsSectionLabel?: ModelsSectionLabel
 }>()
 
+const { t } = useI18n()
+
 const ENTRY_ICONS: { [x in EntryType]: ScalarIconComponent } = {
   heading: ScalarIconTextAlignLeft,
   model: ScalarIconBracketsCurly,
@@ -33,11 +36,11 @@ const ENTRY_ICONS: { [x in EntryType]: ScalarIconComponent } = {
 }
 
 const entryLabels = computed((): { [x in EntryType]: string } => ({
-  heading: 'Heading',
-  operation: 'Operation',
-  tag: 'Tag',
+  heading: t('search.entry.heading'),
+  operation: t('search.entry.operation'),
+  tag: t('search.entry.tag'),
   model: modelsSectionLabel,
-  webhook: 'Webhook',
+  webhook: t('search.entry.webhook'),
 }))
 </script>
 

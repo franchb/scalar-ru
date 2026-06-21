@@ -333,6 +333,11 @@ export type BaseConfiguration = {
   telemetry: boolean
   /** External service URLs used by Scalar packages */
   externalUrls: ExternalUrls
+  /**
+   * UI language for Scalar chrome (e.g. `ru`).
+   * @default 'en'
+   */
+  locale?: string
 }
 
 /** User-facing label for the components.schemas section in the sidebar, content, and search. */

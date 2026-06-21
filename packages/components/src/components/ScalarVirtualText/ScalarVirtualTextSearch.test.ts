@@ -181,4 +181,68 @@ describe('ScalarVirtualTextSearch', () => {
 
     expect(wrapper.find('input').attributes('aria-label')).toBe('Search in text')
   })
+
+  it('renders English defaults when no labels prop is provided', () => {
+    const wrapper = mount(ScalarVirtualTextSearch, {
+      props: defaultProps,
+    })
+
+    const input = wrapper.find('input')
+    expect(input.attributes('aria-label')).toBe('Search in text')
+    expect(input.attributes('placeholder')).toBe('Find...')
+
+    const buttons = wrapper.findAll('button')
+    const prevButton = buttons.find((b) => b.attributes('aria-label') === 'Previous match')
+    const nextButton = buttons.find((b) => b.attributes('aria-label') === 'Next match')
+    const closeButton = buttons.find((b) => b.attributes('aria-label') === 'Close search')
+    expect(prevButton).toBeDefined()
+    expect(nextButton).toBeDefined()
+    expect(closeButton).toBeDefined()
+  })
+
+  it('renders custom labels when a labels prop is provided', () => {
+    const russianLabels = {
+      search: 'Поиск по тексту',
+      find: 'Найти...',
+      noResults: 'Нет результатов',
+      previousMatch: 'Предыдущее совпадение',
+      nextMatch: 'Следующее совпадение',
+      closeSearch: 'Закрыть поиск',
+    }
+
+    const wrapper = mount(ScalarVirtualTextSearch, {
+      props: { ...defaultProps, labels: russianLabels },
+    })
+
+    const input = wrapper.find('input')
+    expect(input.attributes('aria-label')).toBe('Поиск по тексту')
+    expect(input.attributes('placeholder')).toBe('Найти...')
+
+    const buttons = wrapper.findAll('button')
+    const prevButton = buttons.find((b) => b.attributes('aria-label') === 'Предыдущее совпадение')
+    const nextButton = buttons.find((b) => b.attributes('aria-label') === 'Следующее совпадение')
+    const closeButton = buttons.find((b) => b.attributes('aria-label') === 'Закрыть поиск')
+    expect(prevButton).toBeDefined()
+    expect(nextButton).toBeDefined()
+    expect(closeButton).toBeDefined()
+  })
+
+  it('shows custom noResults label when query is set but there are no matches', async () => {
+    const wrapper = mount(ScalarVirtualTextSearch, {
+      props: {
+        ...defaultProps,
+        labels: {
+          search: 'Search in text',
+          find: 'Find...',
+          noResults: 'Нет результатов',
+          previousMatch: 'Previous match',
+          nextMatch: 'Next match',
+          closeSearch: 'Close search',
+        },
+      },
+    })
+
+    await wrapper.find('input').setValue('xyz')
+    expect(wrapper.text()).toContain('Нет результатов')
+  })
 })

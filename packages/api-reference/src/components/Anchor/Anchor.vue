@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ScalarButton } from '@scalar/components/button'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconHash } from '@scalar/icons'
 import { useBindCx } from '@scalar/use-hooks/useBindCx'
 import { useId } from 'vue'
@@ -13,6 +14,7 @@ const emit = defineEmits<{
 const labelId = useId()
 
 const { cx } = useBindCx()
+const { t } = useI18n()
 </script>
 <template>
   <span v-bind="cx('group/heading wrap-break-word relative')">
@@ -32,7 +34,7 @@ const { cx } = useBindCx()
         <ScalarIconHash
           aria-hidden="true"
           class="size-4.5" />
-        <ScreenReader>Copy link</ScreenReader>
+        <ScreenReader>{{ t('nav.copyLink') }}</ScreenReader>
       </ScalarButton>
     </span>
   </span>

@@ -314,6 +314,7 @@ export const apiReferenceConfigurationWithSourceSchema = (rawInput: unknown) => 
   }
 
   input.modelsSectionLabel ??= DEFAULT_MODELS_SECTION_LABEL
+  input.locale ??= 'en'
 
   return input
 }

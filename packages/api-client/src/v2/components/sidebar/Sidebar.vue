@@ -2,6 +2,7 @@
 import { ScalarIconButton } from '@scalar/components/icon-button'
 import type { WorkspaceGroup } from '@scalar/components/menu'
 import { ScalarSidebarSearchInput } from '@scalar/components/sidebar'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconFileDashed, ScalarIconMagnifyingGlass } from '@scalar/icons'
 import {
   ScalarSidebar,
@@ -68,6 +69,8 @@ const slots = defineSlots<{
   /** Slot to add additional content to the icon */
   icon?(props: { item: TraversedEntry; open: boolean }): unknown
 }>()
+
+const { t } = useI18n()
 
 /** Controls the visibility of the search input */
 const isSearchVisible = ref(false)
@@ -159,7 +162,8 @@ const handleSelectItem = (id: string) => {
             <ScalarSidebarSearchInput
               v-if="isSearchVisible || layout === 'web'"
               v-model="query"
-              :autofocus="layout !== 'web'" />
+              :autofocus="layout !== 'web'"
+              :placeholder="t('search.placeholder')" />
           </div>
         </template>
 

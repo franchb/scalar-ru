@@ -1,5 +1,8 @@
 import { getSelector } from '@scalar/helpers/dom/get-selector'
 import type { HttpMethod } from '@scalar/helpers/http/http-methods'
+import { ru } from '@scalar/i18n/catalogs/ru'
+import { createI18n } from '@scalar/i18n/core'
+import { I18N_SYMBOL } from '@scalar/i18n/vue'
 import { type ApiReferenceEvents, createWorkspaceEventBus } from '@scalar/workspace-store/events'
 import { enableConsoleError, enableConsoleWarn } from '@test/vitest.setup'
 import { mount } from '@vue/test-utils'
@@ -920,6 +923,39 @@ describe('AddressBar', () => {
       await nextTick()
 
       expect(wrapper.emitted('execute')).toHaveLength(1)
+    })
+  })
+
+  describe('i18n Russian locale', () => {
+    it('renders Russian placeholder when locale is ru and no server is set', async () => {
+      const eventBus = createWorkspaceEventBus()
+      const i18n = createI18n({ locale: 'ru', messages: { ru } })
+
+      const wrapper = mount(AddressBar, {
+        props: {
+          path: '/',
+          method: 'get' as HttpMethod,
+          server: null,
+          servers: [],
+          history: [],
+          layout: 'web' as const,
+          documentSlug: 'test-doc',
+          exampleKey: 'default',
+          eventBus,
+          environment: { color: '#FFFFFF', variables: [] },
+          serverMeta: { type: 'document' },
+        },
+        global: {
+          provide: {
+            [I18N_SYMBOL as symbol]: i18n,
+          },
+        },
+      })
+
+      await nextTick()
+
+      const codeInput = wrapper.findComponent({ name: 'CodeInput' })
+      expect(codeInput.props('placeholder')).toBe('Введите URL')
     })
   })
 })

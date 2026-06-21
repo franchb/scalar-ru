@@ -8,6 +8,7 @@ import {
 import { ScalarIcon } from '@scalar/components/icon'
 import { ScalarMarkdown } from '@scalar/components/markdown'
 import { objectKeys } from '@scalar/helpers/object/object-keys'
+import { useI18n } from '@scalar/i18n/vue'
 import { useClipboard } from '@scalar/use-hooks/useClipboard'
 import { getResolvedRef } from '@scalar/workspace-store/helpers/get-resolved-ref'
 import { getExample } from '@scalar/workspace-store/request-example'
@@ -34,6 +35,7 @@ const { responses } = defineProps<{
   responses: ResponsesObject
 }>()
 
+const { t } = useI18n()
 const id = useId()
 const { copyToClipboard } = useClipboard()
 
@@ -123,7 +125,7 @@ const showSchema = ref(false)
 <template>
   <ScalarCard
     v-if="statusCodesWithContent.length"
-    aria-label="Example Responses"
+    :aria-label="t('operation.exampleResponses')"
     class="response-card"
     role="region">
     <ExampleResponseTabList @change="changeTab">
@@ -148,7 +150,7 @@ const showSchema = ref(false)
         <label
           v-if="currentResponseContent?.schema"
           class="scalar-card-checkbox">
-          Show Schema
+          {{ t('schema.showSchema') }}
           <input
             v-model="showSchema"
             :aria-controls="id"

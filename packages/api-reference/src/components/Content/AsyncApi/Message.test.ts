@@ -1,3 +1,6 @@
+import { ru } from '@scalar/i18n/catalogs/ru'
+import { createI18n } from '@scalar/i18n/core'
+import { I18N_SYMBOL } from '@scalar/i18n/vue'
 import type { AsyncApiDocument } from '@scalar/types/asyncapi/3.1'
 import type { TraversedAsyncApiMessage } from '@scalar/workspace-store/schemas/navigation'
 import { mount } from '@vue/test-utils'
@@ -174,5 +177,51 @@ describe('Message', () => {
     })
 
     expect(wrapper.text()).not.toContain('Payload')
+  })
+
+  describe('Russian locale', () => {
+    const ruI18n = createI18n({ locale: 'ru', messages: { ru } })
+
+    it('renders the headers title in Russian when locale is ru', () => {
+      const wrapper = mount(Message, {
+        props: {
+          message: createMessage(),
+          document: createDocument({
+            headers: { type: 'object', properties: { 'x-token': { type: 'string' } } },
+          }),
+          eventBus: null,
+          expandedItems: expanded,
+        },
+        global: {
+          provide: {
+            [I18N_SYMBOL as symbol]: ruI18n,
+          },
+        },
+      })
+
+      expect(wrapper.text()).toContain('Заголовки')
+      expect(wrapper.text()).not.toContain('Headers')
+    })
+
+    it('renders the payload title in Russian when locale is ru', () => {
+      const wrapper = mount(Message, {
+        props: {
+          message: createMessage(),
+          document: createDocument({
+            payload: { type: 'object', properties: { id: { type: 'string' } } },
+          }),
+          eventBus: null,
+          expandedItems: expanded,
+        },
+        global: {
+          provide: {
+            [I18N_SYMBOL as symbol]: ruI18n,
+          },
+        },
+      })
+
+      expect(wrapper.text()).toContain('Полезная нагрузка')
+      expect(wrapper.text()).not.toContain('Payload')
+    })
   })
 })

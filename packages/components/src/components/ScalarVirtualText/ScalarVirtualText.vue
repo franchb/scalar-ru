@@ -18,6 +18,7 @@ export default {}
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import ScalarVirtualTextSearch from './ScalarVirtualTextSearch.vue'
+import type { SearchLabels } from './ScalarVirtualTextSearch.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -33,6 +34,8 @@ const props = withDefaults(
     lineClass?: string
     /** Enable built-in search with Cmd/Ctrl+F */
     searchable?: boolean
+    /** Optional labels for the search bar — falls back to English defaults when omitted */
+    labels?: SearchLabels
   }>(),
   {
     lineHeight: 20,
@@ -299,6 +302,7 @@ const toAbsoluteIndex = (relativeIndex: number): number =>
         ref="searchRef"
         v-model:query="searchQuery"
         :activeMatchIndex="activeMatchIndex"
+        :labels="props.labels"
         :matchCount="searchMatches.length"
         @close="closeSearch"
         @next="nextMatch"

@@ -2,6 +2,7 @@
 import type { HttpMethod } from '@scalar/helpers/http/http-methods'
 import { isHttpMethod } from '@scalar/helpers/http/is-http-method'
 import { objectEntries } from '@scalar/helpers/object/object-entries'
+import { useI18n } from '@scalar/i18n/vue'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
 import { getResolvedRef } from '@scalar/workspace-store/helpers/get-resolved-ref'
 import type {
@@ -37,6 +38,8 @@ type CallbackType = {
   callback: OperationObject
 }
 
+const { t } = useI18n()
+
 /** Extract the callbacks with method, url, and name */
 const flattenedCallbacks = computed<CallbackType[]>(() => {
   const _callbacks: CallbackType[] = []
@@ -71,11 +74,11 @@ const flattenedCallbacks = computed<CallbackType[]>(() => {
 
 <template>
   <div
-    aria-label="Callbacks"
+    :aria-label="t('operation.callbacks')"
     class="callbacks-list gap-3"
     role="group">
     <div class="callbacks-title text-c-1 my-3 text-lg font-medium">
-      Callbacks
+      {{ t('operation.callbacks') }}
     </div>
     <Callback
       v-for="{ callback, method, name, url } in flattenedCallbacks"

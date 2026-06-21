@@ -2,6 +2,7 @@
 import { ScalarModal, type ModalState } from '@scalar/components/modal'
 import { ScalarSearchInput } from '@scalar/components/search-input'
 import { ScalarSearchResultList } from '@scalar/components/search-results'
+import { useI18n } from '@scalar/i18n/vue'
 import type { ModelsSectionLabel } from '@scalar/types/api-reference'
 import type { AsyncApiDocument } from '@scalar/types/asyncapi/3.1'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
@@ -11,6 +12,8 @@ import { computed, ref, useId, watch } from 'vue'
 import { useSearchIndex } from '@/features/Search/hooks/useSearchIndex'
 
 import SearchResult from './SearchResult.vue'
+
+const { t } = useI18n()
 
 const props = defineProps<{
   modalState: ModalState
@@ -81,7 +84,7 @@ const activeDescendantId = computed(() => {
 </script>
 <template>
   <ScalarModal
-    aria-label="Reference Search"
+    :aria-label="t('search.aria.modal')"
     :state="modalState"
     variant="search">
     <div
@@ -93,6 +96,7 @@ const activeDescendantId = computed(() => {
         aria-autocomplete="list"
         :aria-controls="listboxId"
         :aria-describedby="instructionsId"
+        :placeholder="t('search.placeholder')"
         role="combobox"
         @blur="selectedIndex = undefined"
         @keydown.down.stop.prevent="navigateSearchResults('down')"
@@ -101,7 +105,7 @@ const activeDescendantId = computed(() => {
     </div>
     <ScalarSearchResultList
       :id="listboxId"
-      aria-label="Reference Search Results"
+      :aria-label="t('search.aria.results')"
       class="custom-scroll px-1 pb-1"
       :noResults="!results.length">
       <template #query>
@@ -122,12 +126,11 @@ const activeDescendantId = computed(() => {
       <span
         aria-hidden="true"
         class="contents">
-        <span>↑↓ Navigate</span>
-        <span>⏎ Select</span>
+        <span>↑↓ {{ t('search.nav.navigate') }}</span>
+        <span>⏎ {{ t('search.nav.select') }}</span>
       </span>
       <span class="sr-only">
-        Press up arrow / down arrow to navigate, enter to select, type to filter
-        results
+        {{ t('search.nav.instructions') }}
       </span>
     </div>
   </ScalarModal>

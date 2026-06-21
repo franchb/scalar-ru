@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from '@scalar/i18n/vue'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
 import { getResolvedRef } from '@scalar/workspace-store/helpers/get-resolved-ref'
 import type {
@@ -31,6 +32,8 @@ const { parameters = [], requestBody } = defineProps<{
     | 'expandAllSchemaProperties'
   >
 }>()
+
+const { t } = useI18n()
 
 /** Thread the selected request body content type up to the layout */
 const selectedContentType = defineModel<string>('selectedContentType')
@@ -68,7 +71,7 @@ const splitParameters = computed(() =>
     :eventBus="eventBus"
     :options="options"
     :parameters="splitParameters['path']">
-    <template #title>Path Parameters</template>
+    <template #title>{{ t('operation.pathParameters') }}</template>
   </ParameterList>
 
   <!-- Query parameters -->
@@ -78,7 +81,7 @@ const splitParameters = computed(() =>
     :eventBus="eventBus"
     :options="options"
     :parameters="splitParameters['query']">
-    <template #title>Query Parameters</template>
+    <template #title>{{ t('operation.queryParameters') }}</template>
   </ParameterList>
 
   <!-- Headers -->
@@ -88,7 +91,7 @@ const splitParameters = computed(() =>
     :eventBus="eventBus"
     :options="options"
     :parameters="splitParameters['header']">
-    <template #title>Headers</template>
+    <template #title>{{ t('operation.headers') }}</template>
   </ParameterList>
 
   <!-- Cookies -->
@@ -98,7 +101,7 @@ const splitParameters = computed(() =>
     :eventBus="eventBus"
     :options="options"
     :parameters="splitParameters['cookie']">
-    <template #title>Cookies</template>
+    <template #title>{{ t('operation.cookies') }}</template>
   </ParameterList>
 
   <!-- Request body -->
@@ -110,6 +113,6 @@ const splitParameters = computed(() =>
     :eventBus="eventBus"
     :options="options"
     :requestBody="requestBody">
-    <template #title>Body</template>
+    <template #title>{{ t('operation.body') }}</template>
   </RequestBody>
 </template>

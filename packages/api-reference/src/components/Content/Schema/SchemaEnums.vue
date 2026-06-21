@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ScalarButton } from '@scalar/components/button'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconPlus } from '@scalar/icons'
 import { resolve } from '@scalar/workspace-store/resolve'
 import type { SchemaObject } from '@scalar/workspace-store/schemas/v3.1/strict/openapi-document'
@@ -7,6 +8,8 @@ import { isArraySchema } from '@scalar/workspace-store/schemas/v3.1/strict/type-
 import { computed, ref } from 'vue'
 
 import SchemaEnumPropertyItem from './SchemaEnumPropertyItem.vue'
+
+const { t } = useI18n()
 
 const { value } = defineProps<{
   /** The schema object containing enum values and metadata */
@@ -111,12 +114,12 @@ const toggleExpanded = () => {
     <div
       v-if="propertyNames"
       class="property-enum-property-names">
-      property names
+      {{ t('schema.propertyNames') }}
     </div>
     <div
       v-else
       class="property-enum-property-names">
-      values
+      {{ t('schema.values') }}
     </div>
     <ul class="property-enum-values">
       <!-- Visible enum values -->
@@ -148,7 +151,7 @@ const toggleExpanded = () => {
           <ScalarIconPlus
             :class="{ 'rotate-45': isExpanded }"
             weight="bold" />
-          {{ isExpanded ? 'Hide values' : 'Show all values' }}
+          {{ isExpanded ? t('schema.hideValues') : t('schema.showAllValues') }}
         </ScalarButton>
       </li>
     </ul>

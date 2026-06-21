@@ -2,6 +2,7 @@
 import { ScalarModal, type ModalState } from '@scalar/components/modal'
 import { ScalarSearchInput } from '@scalar/components/search-input'
 import { ScalarSearchResultList } from '@scalar/components/search-results'
+import { useI18n } from '@scalar/i18n/vue'
 import type { OpenApiDocument } from '@scalar/workspace-store/schemas/v3.1/strict/openapi-document'
 import { nanoid } from 'nanoid'
 import { computed, ref, watch } from 'vue'
@@ -9,6 +10,8 @@ import { computed, ref, watch } from 'vue'
 import { useDocumentSearch } from '@/v2/features/search/hooks/use-document-search'
 
 import SearchResult from './SearchResult.vue'
+
+const { t } = useI18n()
 
 const props = defineProps<{
   /** Controls the visibility of the search modal. */
@@ -95,6 +98,7 @@ const activeDescendantId = computed(() => {
         aria-autocomplete="list"
         :aria-controls="listboxId"
         :aria-describedby="instructionsId"
+        :placeholder="t('search.placeholder')"
         role="combobox"
         @blur="selectedIndex = undefined"
         @keydown.down.stop.prevent="navigateSearchResults('down')"

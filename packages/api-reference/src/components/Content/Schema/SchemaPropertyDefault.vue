@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ScalarIcon } from '@scalar/components/icon'
+import { useI18n } from '@scalar/i18n/vue'
 import { useClipboard } from '@scalar/use-hooks/useClipboard'
 
 import { formatValue } from './helpers/format-value'
@@ -9,6 +10,7 @@ defineProps<{
 }>()
 
 const { copyToClipboard } = useClipboard()
+const { t } = useI18n()
 </script>
 <template>
   <template v-if="value !== undefined">
@@ -16,7 +18,7 @@ const { copyToClipboard } = useClipboard()
       <button
         class="property-default-label"
         type="button">
-        <span>Default</span>
+        <span>{{ t('schema.default') }}</span>
       </button>
       <div class="property-default-value-list">
         <button

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ScalarVirtualText } from '@scalar/components/virtual-text'
+import { useI18n } from '@scalar/i18n/vue'
 import { formatJsonOrYamlString } from '@scalar/oas-utils/helpers'
 import { computed } from 'vue'
 
@@ -13,6 +14,8 @@ const { content, data, headers } = defineProps<{
   data: unknown
   headers: { name: string; value: string }[]
 }>()
+
+const { t } = useI18n()
 
 const textContent = computed(() => formatJsonOrYamlString(content))
 
@@ -41,6 +44,14 @@ const responseBody = computed(() =>
     <ScalarVirtualText
       containerClass="custom-scroll scalar-code-block border rounded-b flex flex-1 max-h-screen"
       contentClass="language-plaintext whitespace-pre font-code text-base"
+      :labels="{
+        search: t('components.search.search'),
+        find: t('components.search.find'),
+        noResults: t('search.noResults'),
+        previousMatch: t('components.search.previousMatch'),
+        nextMatch: t('components.search.nextMatch'),
+        closeSearch: t('components.search.closeSearch'),
+      }"
       :lineHeight="20"
       searchable
       :text="textContent" />

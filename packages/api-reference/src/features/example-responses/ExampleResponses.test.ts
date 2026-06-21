@@ -1,7 +1,10 @@
+import { createI18n } from '@scalar/i18n/core'
+import { provideI18n } from '@scalar/i18n/vue'
 import { coerceValue } from '@scalar/workspace-store/schemas/typebox-coerce'
 import { SchemaObjectSchema } from '@scalar/workspace-store/schemas/v3.1/strict/openapi-document'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
+import { defineComponent, h } from 'vue'
 
 import ExampleResponses from './ExampleResponses.vue'
 
@@ -784,5 +787,37 @@ describe('ExampleResponses', () => {
     expect(tabs.length).toBe(1)
     expect(tabs[0]?.text()).toContain('200')
     expect(wrapper.text()).not.toContain('metadata')
+  })
+
+  it('renders Russian aria-label when ru i18n instance is provided', () => {
+    const i18n = createI18n({
+      locale: 'ru',
+      messages: {
+        ru: { 'operation.exampleResponses': 'Примеры ответов' },
+      },
+    })
+
+    const Parent = defineComponent({
+      setup() {
+        provideI18n(i18n)
+        return () =>
+          h(ExampleResponses, {
+            responses: {
+              '200': {
+                description: 'OK',
+                content: {
+                  'application/json': {
+                    examples: { ex1: { value: { ok: true } } },
+                  },
+                },
+              },
+            },
+          })
+      },
+    })
+
+    const wrapper = mount(Parent)
+    const card = wrapper.find('[aria-label]')
+    expect(card.attributes('aria-label')).toBe('Примеры ответов')
   })
 })

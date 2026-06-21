@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ScalarButton } from '@scalar/components/button'
+import { useI18n } from '@scalar/i18n/vue'
 import { themeLabels, type ThemeId } from '@scalar/themes'
 
 defineProps<{
@@ -26,6 +27,8 @@ const themeIds: ThemeId[] = [
   'deepSpace',
 ]
 
+const { t } = useI18n()
+
 async function fetchExampleSpecification() {
   const response = await fetch(
     'https://registry.scalar.com/@scalar/apis/galaxy?format=yaml',
@@ -49,29 +52,27 @@ async function fetchExampleSpecification() {
             fill-rule="evenodd" />
         </svg>
       </div>
-      <h1 class="start-h1">Swagger Editor</h1>
+      <h1 class="start-h1">{{ t('gettingStarted.title') }}</h1>
       <p class="start-p">
-        Welcome to the Scalar API References + Swagger Editor, a Free &
-        Open-Source tool that takes your Swagger/OAS file and generates
-        Beautiful API references.
+        {{ t('gettingStarted.welcome') }}
       </p>
       <div class="start-cta">
         <ScalarButton
           class="w-full"
           @click="fetchExampleSpecification">
-          Show Example
+          {{ t('gettingStarted.showExample') }}
         </ScalarButton>
         <ScalarButton
           class="w-full"
           variant="outlined"
           @click="$emit('loadSwaggerFile')">
-          Upload File
+          {{ t('gettingStarted.uploadFile') }}
         </ScalarButton>
       </div>
     </div>
     <div class="start-row">
       <div class="start-section start-section-integrations">
-        <div class="start-h2">INTEGRATIONS</div>
+        <div class="start-h2">{{ t('gettingStarted.integrations') }}</div>
         <a
           class="start-item"
           href="https://github.com/scalar/scalar/tree/main/integrations/fastify#readme"
@@ -174,7 +175,7 @@ async function fetchExampleSpecification() {
         </a>
       </div>
       <div class="start-section start-section-colors">
-        <p class="start-h2">THEMING</p>
+        <p class="start-h2">{{ t('gettingStarted.theming') }}</p>
         <div
           v-for="themeId in themeIds"
           :key="themeId"
@@ -187,31 +188,31 @@ async function fetchExampleSpecification() {
         </div>
       </div>
     </div>
-    <p class="start-h1">Features</p>
+    <p class="start-h1">{{ t('gettingStarted.features') }}</p>
     <ul class="start-ul">
       <li>
-        <p class="start-h3">Customize</p>
-        Bring your typography & color palettes, or use our themes!
+        <p class="start-h3">{{ t('gettingStarted.customize') }}</p>
+        {{ t('gettingStarted.customizeDesc') }}
       </li>
       <li>
-        <p class="start-h3">Testing</p>
-        A deeply integrated Rest API Client (Also Free & Open-Source)
+        <p class="start-h3">{{ t('gettingStarted.testing') }}</p>
+        {{ t('gettingStarted.testingDesc') }}
       </li>
       <li>
-        <p class="start-h3">Search</p>
-        Fully integrated Search (Using fuse.js)
+        <p class="start-h3">{{ t('search.label') }}</p>
+        {{ t('gettingStarted.searchDesc') }}
       </li>
       <li>
-        <p class="start-h3">Hosting</p>
-        Free subdomain hosting on https://apidocumentation.com
+        <p class="start-h3">{{ t('gettingStarted.hosting') }}</p>
+        {{ t('gettingStarted.hostingDesc') }}
       </li>
       <li>
-        <p class="start-h3">OpenAPI & Swagger</p>
-        Support for OpenAPI 3.1, OpenAPI 3.0, and Swagger 2.0
+        <p class="start-h3">{{ t('gettingStarted.openapi') }}</p>
+        {{ t('gettingStarted.openapiDesc') }}
       </li>
       <li>
-        <p class="start-h3">Code Samples</p>
-        Code samples to show off your API in most popular languages
+        <p class="start-h3">{{ t('gettingStarted.codeSamples') }}</p>
+        {{ t('gettingStarted.codeSamplesDesc') }}
       </li>
     </ul>
   </div>

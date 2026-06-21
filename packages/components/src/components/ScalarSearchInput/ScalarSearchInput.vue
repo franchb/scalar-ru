@@ -21,9 +21,10 @@ import { ref } from 'vue'
 import { ScalarIconButton } from '../ScalarIconButton'
 import { type LoadingState, ScalarLoading } from '../ScalarLoading'
 
-defineProps<{
+const { placeholder = 'Search...' } = defineProps<{
   loader?: LoadingState
   label?: string
+  placeholder?: string
 }>()
 
 const model = defineModel<string>()
@@ -58,7 +59,7 @@ const { stylingAttrsCx, otherAttrs } = useBindCx()
       autocomplete="off"
       autocorrect="off"
       class="flex-1 appearance-none rounded border-none bg-transparent outline-none"
-      placeholder="Search..."
+      :placeholder="placeholder"
       spellcheck="false"
       type="search" />
     <ScalarLoading

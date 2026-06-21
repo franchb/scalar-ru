@@ -1,4 +1,8 @@
 import { type ModalState, useModal } from '@scalar/components/modal'
+import { en } from '@scalar/i18n/catalogs/en'
+import { ru } from '@scalar/i18n/catalogs/ru'
+import { createI18n } from '@scalar/i18n/core'
+import { I18N_SYMBOL } from '@scalar/i18n/vue'
 import { type ClientPlugin, subscribePluginEvents } from '@scalar/oas-utils/helpers'
 import type { WorkspaceStore } from '@scalar/workspace-store/client'
 import { type WorkspaceEventBus, createWorkspaceEventBus } from '@scalar/workspace-store/events'
@@ -125,6 +129,15 @@ export const createApiClientModal = ({
     workspaceStore,
     options: optionsRef,
   } satisfies ModalProps)
+
+  // Reactive locale: re-reads optionsRef so updateOptions({ locale }) re-renders translations.
+  app.provide(
+    I18N_SYMBOL,
+    createI18n({
+      locale: () => toValue(optionsRef).locale ?? 'en',
+      messages: { en, ru },
+    }),
+  )
 
   /** Restore the workspace store when the modal is closed. */
   const handleModalClose = () => {

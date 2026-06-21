@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { ScalarMarkdown } from '@scalar/components/markdown'
 import { ScalarPopover } from '@scalar/components/popover'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconInfo, ScalarIconWarning } from '@scalar/icons'
 import type { SchemaObject } from '@scalar/workspace-store/schemas/v3.1/strict/openapi-document'
 import { computed } from 'vue'
 
 import { validateParameter } from '@/v2/blocks/request-block/helpers/validate-parameter'
+
+const { t } = useI18n()
 
 const { schema, value, description } = defineProps<{
   schema?: SchemaObject
@@ -13,7 +16,9 @@ const { schema, value, description } = defineProps<{
   description?: string
 }>()
 
-const invalidParameterMessage = computed(() => validateParameter(schema, value))
+const invalidParameterMessage = computed(() =>
+  validateParameter(schema, value, t),
+)
 const isInvalid = computed(() => invalidParameterMessage.value.ok === false)
 </script>
 <template>

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { useI18n } from '@scalar/i18n/vue'
 import type { ApiReferenceConfiguration } from '@scalar/types/api-reference'
 import { type WorkspaceEventBus } from '@scalar/workspace-store/events'
 import { computed } from 'vue'
@@ -24,10 +25,10 @@ const {
   documentType?: 'openapi' | 'asyncapi'
 }>()
 
+const { t } = useI18n()
+
 const label = computed(() =>
-  documentType === 'asyncapi'
-    ? 'Download AsyncAPI Document'
-    : 'Download OpenAPI Document',
+  documentType === 'asyncapi' ? t('download.asyncapi') : t('download.openapi'),
 )
 
 // The id is retrieved at the layout level.

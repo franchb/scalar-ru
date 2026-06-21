@@ -2,6 +2,7 @@
 import { OperationCodeSample } from '@scalar/api-client/blocks/operation-code-sample'
 import { ScalarErrorBoundary } from '@scalar/components/error-boundary'
 import { ScalarMarkdown } from '@scalar/components/markdown'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconWebhooksLogo } from '@scalar/icons'
 import { getResolvedRef } from '@scalar/workspace-store/helpers/get-resolved-ref'
 import type { SecuritySchemeObjectSecret } from '@scalar/workspace-store/request-example'
@@ -99,6 +100,8 @@ const requestBodyCompositionSelectionKey = computed(() =>
 )
 
 provide(REQUEST_BODY_COMPOSITION_INDEX_SYMBOL, requestBodyCompositionSelection)
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -168,7 +171,7 @@ provide(REQUEST_BODY_COMPOSITION_INDEX_SYMBOL, requestBodyCompositionSelection)
           <SpecificationExtension :value="operationExtensions" />
           <ScalarMarkdown
             :anchorPrefix="id"
-            aria-label="Operation Description"
+            :aria-label="t('operation.description')"
             role="group"
             transformType="heading"
             :value="operation.description"

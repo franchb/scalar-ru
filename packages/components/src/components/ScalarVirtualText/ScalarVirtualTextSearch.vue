@@ -15,6 +15,16 @@
  *   @close="closeSearch" />
  */
 export default {}
+
+/** Labels for all user-visible strings in the search bar. */
+export type SearchLabels = {
+  search: string
+  find: string
+  noResults: string
+  previousMatch: string
+  nextMatch: string
+  closeSearch: string
+}
 </script>
 <script setup lang="ts">
 import {
@@ -25,13 +35,27 @@ import {
 } from '@scalar/icons'
 import { nextTick, ref, watch } from 'vue'
 
-const props = defineProps<{
+const {
+  query,
+  matchCount,
+  activeMatchIndex,
+  labels = {
+    search: 'Search in text',
+    find: 'Find...',
+    noResults: 'No results',
+    previousMatch: 'Previous match',
+    nextMatch: 'Next match',
+    closeSearch: 'Close search',
+  },
+} = defineProps<{
   /** Current search query (v-model) */
   query: string
   /** Total number of matches */
   matchCount: number
   /** Zero-based index of the currently active match */
   activeMatchIndex: number
+  /** Localizable labels for the search bar UI */
+  labels?: SearchLabels
 }>()
 
 const emit = defineEmits<{
@@ -43,10 +67,10 @@ const emit = defineEmits<{
 
 const searchInputRef = ref<HTMLInputElement | null>(null)
 
-const localQuery = ref(props.query)
+const localQuery = ref(query)
 
 watch(
-  () => props.query,
+  () => query,
   (val) => {
     localQuery.value = val
   },
@@ -86,10 +110,10 @@ defineExpose({ focus })
     <input
       ref="searchInputRef"
       v-model="localQuery"
-      aria-label="Search in text"
+      :aria-label="labels.search"
       autocomplete="off"
       class="scalar-virtual-text-search-input min-w-0 w-36 appearance-none border-none bg-transparent px-1 py-0.5 text-xs text-c-1 outline-none"
-      placeholder="Find..."
+      :placeholder="labels.find"
       spellcheck="false"
       type="search"
       @keydown="handleSearchKeydown" />
@@ -99,32 +123,32 @@ defineExpose({ focus })
       {{
         matchCount > 0
           ? `${activeMatchIndex + 1} of ${matchCount}`
-          : 'No results'
+          : labels.noResults
       }}
     </span>
     <span class="mx-0.5 h-3.5 w-px bg-b-3" />
     <button
-      aria-label="Previous match"
+      :aria-label="labels.previousMatch"
       class="flex size-5 items-center justify-center rounded text-c-3 hover:bg-b-3 hover:text-c-1 disabled:pointer-events-none disabled:opacity-30"
       :disabled="matchCount === 0"
-      title="Previous match (Shift+Enter)"
+      :title="`${labels.previousMatch} (Shift+Enter)`"
       type="button"
       @click="emit('prev')">
       <ScalarIconCaretUp class="size-3" />
     </button>
     <button
-      aria-label="Next match"
+      :aria-label="labels.nextMatch"
       class="flex size-5 items-center justify-center rounded text-c-3 hover:bg-b-3 hover:text-c-1 disabled:pointer-events-none disabled:opacity-30"
       :disabled="matchCount === 0"
-      title="Next match (Enter)"
+      :title="`${labels.nextMatch} (Enter)`"
       type="button"
       @click="emit('next')">
       <ScalarIconCaretDown class="size-3" />
     </button>
     <button
-      aria-label="Close search"
+      :aria-label="labels.closeSearch"
       class="flex size-5 items-center justify-center rounded text-c-3 hover:bg-b-3 hover:text-c-1"
-      title="Close (Escape)"
+      :title="`${labels.closeSearch} (Escape)`"
       type="button"
       @click="emit('close')">
       <ScalarIconX class="size-3" />

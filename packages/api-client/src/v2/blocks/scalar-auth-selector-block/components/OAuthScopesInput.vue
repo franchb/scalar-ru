@@ -5,6 +5,7 @@ import { ScalarIcon } from '@scalar/components/icon'
 import { ScalarIconButton } from '@scalar/components/icon-button'
 import { useModal } from '@scalar/components/modal'
 import { ScalarSearchInput } from '@scalar/components/search-input'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconPencilSimple, ScalarIconTrash } from '@scalar/icons'
 import type { ApiReferenceEvents } from '@scalar/workspace-store/events'
 import type {
@@ -38,6 +39,8 @@ const emits = defineEmits<{
     payload: Omit<ApiReferenceEvents['auth:delete:scopes'], 'name'>,
   ): void
 }>()
+
+const { t } = useI18n()
 
 const searchQuery = ref('')
 
@@ -269,7 +272,8 @@ const handleDeleteScope = (scopeKey: string) => {
             <ScalarSearchInput
               v-if="showScopeSearch"
               v-model="searchQuery"
-              class="flex items-center text-xs" />
+              class="flex items-center text-xs"
+              :placeholder="t('search.placeholder')" />
             <table
               class="grid max-h-40 auto-rows-auto overflow-x-hidden overflow-y-auto"
               :style="{ gridTemplateColumns: '1fr auto' }">

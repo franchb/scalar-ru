@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from '@scalar/i18n/vue'
 import type { AsyncApiInfoObject } from '@scalar/types/asyncapi/3.1'
 import type { Heading } from '@scalar/types/legacy'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
@@ -35,6 +36,8 @@ defineProps<{
   headingSlugGenerator: (heading: Heading) => string
   eventBus: WorkspaceEventBus | null
 }>()
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -42,7 +45,7 @@ defineProps<{
     <!-- If the #after slot is used, we need to add a gap to the section. -->
     <Section
       :id="id"
-      aria-label="Introduction"
+      :aria-label="t('common.introduction')"
       class="introduction-section z-1 gap-12"
       @intersecting="
         () => id && eventBus?.emit('intersecting:nav-item', { id })

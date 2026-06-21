@@ -3,6 +3,7 @@ import { ScalarIconButton } from '@scalar/components/icon-button'
 import { useModal } from '@scalar/components/modal'
 import { ScalarSidebarSearchButton } from '@scalar/components/sidebar'
 import { isMacOS } from '@scalar/helpers/general/is-mac-os'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconMagnifyingGlass } from '@scalar/icons'
 import {
   DEFAULT_MODELS_SECTION_LABEL,
@@ -26,6 +27,8 @@ const {
   document?: OpenApiDocument | AsyncApiDocument
   eventBus: WorkspaceEventBus
 }>()
+
+const { t } = useI18n()
 
 const button = ref<InstanceType<typeof ScalarSidebarSearchButton>>()
 const modalState = useModal()
@@ -81,7 +84,7 @@ function handleClick() {
   <ScalarIconButton
     v-if="forceIcon"
     :icon="ScalarIconMagnifyingGlass"
-    label="Search"
+    :label="t('search.label')"
     @click="handleClick" />
   <ScalarSidebarSearchButton
     v-else
@@ -89,11 +92,11 @@ function handleClick() {
     class="w-full"
     :class="$attrs.class"
     @click="handleClick">
-    <span class="sr-only">Open Search</span>
+    <span class="sr-only">{{ t('search.label') }}</span>
     <span
       aria-hidden="true"
       class="sidebar-search-placeholder">
-      Search
+      {{ t('search.placeholder') }}
     </span>
     <template #shortcut>
       <template v-if="isMac">

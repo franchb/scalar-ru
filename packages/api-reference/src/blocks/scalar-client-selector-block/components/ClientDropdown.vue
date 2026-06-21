@@ -10,6 +10,7 @@ import {
 import { ScalarCombobox } from '@scalar/components/combobox'
 import { ScalarIcon } from '@scalar/components/icon'
 import { freezeElement } from '@scalar/helpers/dom/freeze-element'
+import { useI18n } from '@scalar/i18n/vue'
 import type { TargetId } from '@scalar/types/snippetz'
 import { type WorkspaceEventBus } from '@scalar/workspace-store/events'
 import { computed, ref } from 'vue'
@@ -28,6 +29,7 @@ const { clientOptions, featuredClients, eventBus, selectedClient } =
     eventBus: WorkspaceEventBus
   }>()
 
+const { t } = useI18n()
 const containerRef = ref<HTMLElement>()
 
 /**
@@ -127,9 +129,9 @@ const selectedTargetKey = computed(
         <span
           v-if="clientOptions.length"
           class="client-libraries-text client-libraries-text-more">
-          More
+          {{ t('clientSelector.more') }}
         </span>
-        <span class="sr-only">Select from all clients</span>
+        <span class="sr-only">{{ t('clientSelector.selectAll') }}</span>
       </button>
     </ScalarCombobox>
   </div>

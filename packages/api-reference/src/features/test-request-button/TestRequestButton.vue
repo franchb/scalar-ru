@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { HttpMethod } from '@scalar/helpers/http/http-methods'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconPlay } from '@scalar/icons'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
 
@@ -20,6 +21,8 @@ const {
   exampleName?: string
   requestBodyCompositionSelection?: Record<string, number>
 }>()
+
+const { t } = useI18n()
 
 /** Route via ID and optionally with example name */
 const handleClick = () => {
@@ -45,7 +48,7 @@ const handleClick = () => {
     <ScalarIconPlay
       class="size-3"
       weight="fill" />
-    <span>Test Request</span>
+    <span>{{ t('testRequest.label') }}</span>
     <ScreenReader>({{ method }} {{ path }})</ScreenReader>
   </button>
 </template>
