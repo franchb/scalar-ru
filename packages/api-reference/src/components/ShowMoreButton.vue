@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconCaretDown } from '@scalar/icons'
+
+const { t } = useI18n()
 </script>
 
 <template>
   <button
     class="show-more"
     type="button">
-    Show More
+    {{ t('common.showMore') }}
     <ScalarIconCaretDown
       class="text-c-2 mt-0.25 size-3"
       weight="bold" />

@@ -28,4 +28,9 @@ export const en = {
   'auth.title': 'Authentication',
   'download.openapi': 'Download OpenAPI Document',
   'download.asyncapi': 'Download AsyncAPI Document',
+  'common.showMore': 'Show More',
+  'schema.showAllValues': 'Show all values',
+  'schema.hideValues': 'Hide values',
+  'schema.propertyNames': 'property names',
+  'schema.values': 'values',
 } satisfies Messages

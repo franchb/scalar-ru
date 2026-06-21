@@ -26,4 +26,9 @@ export const ru: LocaleCatalog = {
   'auth.title': 'Аутентификация',
   'download.openapi': 'Скачать документ OpenAPI',
   'download.asyncapi': 'Скачать документ AsyncAPI',
+  'common.showMore': 'Показать ещё',
+  'schema.showAllValues': 'Показать все значения',
+  'schema.hideValues': 'Скрыть значения',
+  'schema.propertyNames': 'имена свойств',
+  'schema.values': 'значения',
 }
