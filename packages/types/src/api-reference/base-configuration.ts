@@ -170,6 +170,11 @@ export const baseConfigurationSchema = z.object({
   telemetry: z.boolean().optional().default(true),
   /** A bunch of external URLs to Scalar's services. */
   externalUrls: externalUrlsSchema.prefault({}),
+  /**
+   * UI language for Scalar chrome (e.g. `ru`).
+   * @default 'en'
+   */
+  locale: z.string().optional().default('en').catch('en'),
 })
 
 /** Shared configuration for the API Reference and API Client */
