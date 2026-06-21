@@ -23,4 +23,5 @@ export const ru: LocaleCatalog = {
   'search.nav.select': 'Выбрать',
   'search.nav.instructions':
     'Нажимайте стрелки вверх и вниз для навигации, Enter — для выбора, начните вводить текст для фильтрации результатов',
+  'auth.title': 'Аутентификация',
 }

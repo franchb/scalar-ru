@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { AuthSelector } from '@scalar/api-client/blocks/scalar-auth-selector-block'
+import { useI18n } from '@scalar/i18n/vue'
 import type { ApiReferenceConfigurationRaw } from '@scalar/types/api-reference'
 import type { AuthStore } from '@scalar/workspace-store/entities/auth'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
@@ -13,6 +14,8 @@ import { isOpenApiDocument } from '@scalar/workspace-store/schemas/type-guards'
 import type { ServerObject } from '@scalar/workspace-store/schemas/v3.1/strict/openapi-document'
 import type { WorkspaceDocument } from '@scalar/workspace-store/schemas/workspace'
 import { computed } from 'vue'
+
+const { t } = useI18n()
 
 const { document, environment, eventBus, options, securitySchemes, authStore } =
   defineProps<{
@@ -74,5 +77,5 @@ const selectedSecurity = computed(() =>
     :securitySchemes
     :selectedSecurity
     :server="selectedServer"
-    title="Authentication" />
+    :title="t('auth.title')" />
 </template>
