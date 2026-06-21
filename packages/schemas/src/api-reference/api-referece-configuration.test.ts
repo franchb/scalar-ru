@@ -349,6 +349,16 @@ describe('api-reference-configuration', () => {
     })
   })
 
+  describe('locale option', () => {
+    it('defaults locale to en', () => {
+      expect(apiReferenceConfigurationWithSourceSchema({ url: 'https://x' }).locale).toBe('en')
+    })
+
+    it('preserves an explicit locale through coercion', () => {
+      expect(apiReferenceConfigurationWithSourceSchema({ url: 'https://x', locale: 'ru' }).locale).toBe('ru')
+    })
+  })
+
   describe('hooks', () => {
     it('allows a function as onDocumentSelect', () => {
       const config = {

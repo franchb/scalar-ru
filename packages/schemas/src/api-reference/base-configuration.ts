@@ -85,6 +85,9 @@ export const baseConfigurationSchema = object({
   operationTitleSource: union([literal('summary'), literal('path')], {
     typeComment: 'Whether to use the operation summary or the operation path for the sidebar and search',
   }),
+  locale: optional(string(), {
+    typeComment: 'UI language for Scalar chrome (e.g. "ru"). Defaults to English.',
+  }),
   theme: union(
     [
       literal('default'),
