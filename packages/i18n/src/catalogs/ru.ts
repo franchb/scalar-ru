@@ -31,4 +31,5 @@ export const ru: LocaleCatalog = {
   'schema.hideValues': 'Скрыть значения',
   'schema.propertyNames': 'имена свойств',
   'schema.values': 'значения',
+  'asyncapi.payload': 'Полезная нагрузка',
 }

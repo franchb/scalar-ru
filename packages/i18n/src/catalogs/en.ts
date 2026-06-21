@@ -33,4 +33,5 @@ export const en = {
   'schema.hideValues': 'Hide values',
   'schema.propertyNames': 'property names',
   'schema.values': 'values',
+  'asyncapi.payload': 'Payload',
 } satisfies Messages

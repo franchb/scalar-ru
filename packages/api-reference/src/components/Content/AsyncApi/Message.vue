@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ScalarMarkdown } from '@scalar/components/markdown'
+import { useI18n } from '@scalar/i18n/vue'
 import type { AsyncApiDocument } from '@scalar/types/asyncapi/3.1'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
 import type { TraversedAsyncApiMessage } from '@scalar/workspace-store/schemas/navigation'
@@ -24,6 +25,8 @@ import { resolveAsyncApiMessage } from './helpers/resolve-async-api-nodes'
 
 /** Subset of the configuration the shared `Schema` renderer needs. */
 type SchemaRenderOptions = AsyncApiSchemaRenderOptions
+
+const { t } = useI18n()
 
 const {
   message,
@@ -140,7 +143,7 @@ const onToggle = (open: boolean) => {
       <div
         v-if="headersSchema"
         class="message-schema">
-        <div class="message-schema-title">Headers</div>
+        <div class="message-schema-title">{{ t('operation.headers') }}</div>
         <Schema
           compact
           :eventBus="eventBus"
@@ -153,7 +156,7 @@ const onToggle = (open: boolean) => {
       <div
         v-if="payloadSchema"
         class="message-schema">
-        <div class="message-schema-title">Payload</div>
+        <div class="message-schema-title">{{ t('asyncapi.payload') }}</div>
         <Schema
           compact
           :eventBus="eventBus"
