@@ -157,6 +157,9 @@
     "packages/helpers": {
       "entry": ["src/*/*.ts", "!src/*/*.test.ts"]
     },
+    "packages/i18n": {
+      "entry": ["src/core/index.ts", "src/vue/index.ts", "src/catalogs/en.ts", "src/catalogs/ru.ts", "src/**/*.test.ts"]
+    },
     "packages/icons": {
       "ignoreFiles": ["src/library/.svglintrc.js"],
       "entry": ["src/index.ts", "src/types.ts", "src/library/index.ts"]
