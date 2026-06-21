@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ScalarErrorBoundary } from '@scalar/components/error-boundary'
 import { isDefined } from '@scalar/helpers/array/is-defined'
+import { useI18n } from '@scalar/i18n/vue'
 import type { ClientPlugin } from '@scalar/oas-utils/helpers'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
 import type { RequestPayload } from '@scalar/workspace-store/request-example'
@@ -20,6 +21,8 @@ import ResponseMetaInformation from '@/v2/blocks/response-block/components/Respo
 import { textMediaTypes } from '@/v2/blocks/response-block/helpers/media-types'
 import { parseSetCookie } from '@/v2/blocks/response-block/helpers/parse-set-cookie'
 import type { ClientLayout } from '@/v2/types/layout'
+
+const { t } = useI18n()
 
 const { layout, totalPerformedRequests, response, requestPayload } =
   defineProps<{
@@ -132,7 +135,7 @@ defineExpose({
 })
 </script>
 <template>
-  <ViewLayoutSection aria-label="Response">
+  <ViewLayoutSection :aria-label="t('client.response')">
     <template #title>
       <div class="flex h-8 flex-1 items-center">
         <div
@@ -140,7 +143,7 @@ defineExpose({
           class="flex items-center"
           :class="{ 'animate-response-heading': response }">
           <span class="response-heading pointer-events-none absolute">
-            Response
+            {{ t('client.response') }}
           </span>
           <ResponseMetaInformation
             v-if="response"
@@ -241,7 +244,7 @@ defineExpose({
             layout="client"
             :plugins="plugins"
             :role="activeFilter === 'All' ? 'none' : 'tabpanel'"
-            title="Body" />
+            :title="t('operation.body')" />
         </template>
       </template>
       <ResponseLoadingOverlay :eventBus="eventBus" />

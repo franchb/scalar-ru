@@ -48,6 +48,7 @@ export type HeaderProps = {
 import { ScalarIcon } from '@scalar/components/icon'
 import { ScalarIconButton } from '@scalar/components/icon-button'
 import type { HttpMethod } from '@scalar/helpers/http/http-methods'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconGearSix } from '@scalar/icons'
 import type {
   ServerMeta,
@@ -68,6 +69,8 @@ const {
   exampleKey,
   documentSlug,
 } = defineProps<HeaderProps>()
+
+const { t } = useI18n()
 
 const emit = defineEmits<{
   /** Execute the current operation example */
@@ -136,7 +139,7 @@ const handleAddEnvironment = () => {
       <ScalarIconButton
         v-if="layout !== 'modal'"
         :icon="ScalarIconGearSix"
-        label="Operation settings"
+        :label="t('client.operationSettings')"
         size="sm"
         weight="bold"
         @click="emit('navigate:settings')" />
@@ -169,7 +172,7 @@ const handleAddEnvironment = () => {
           icon="Close"
           size="lg"
           thickness="2" />
-        <span class="sr-only">Close Client</span>
+        <span class="sr-only">{{ t('client.closeClient') }}</span>
       </button>
 
       <!--
@@ -186,7 +189,7 @@ const handleAddEnvironment = () => {
           icon="Close"
           size="md"
           thickness="1.75" />
-        <span class="sr-only">Close Client</span>
+        <span class="sr-only">{{ t('client.closeClient') }}</span>
       </button>
     </div>
   </div>

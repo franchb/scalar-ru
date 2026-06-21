@@ -2,6 +2,7 @@
 import { ScalarButton } from '@scalar/components/button'
 import { ScalarIcon } from '@scalar/components/icon'
 import { ScalarIconButton } from '@scalar/components/icon-button'
+import { useI18n } from '@scalar/i18n/vue'
 import { ScalarIconGlobe, ScalarIconTrash } from '@scalar/icons'
 import type { ApiReferenceEvents } from '@scalar/workspace-store/events'
 import { unpackProxyObject } from '@scalar/workspace-store/helpers/unpack-proxy'
@@ -51,6 +52,8 @@ export type TableRow = {
   /** Path to a value inside the original parameter example for expanded object parameters */
   sourceParameterValuePath?: string[]
 }
+
+const { t } = useI18n()
 
 const {
   data,
@@ -191,7 +194,7 @@ const handleUpdateRow = (
         :disabled="data.isReadonly"
         :environment="environment"
         :modelValue="name"
-        placeholder="Key"
+        :placeholder="t('client.request.key')"
         :required="Boolean(data.isRequired)"
         @navigate="(route) => emit('navigate', route)"
         @update:modelValue="(v) => handleUpdateRow({ name: v })" />
@@ -211,7 +214,7 @@ const handleUpdateRow = (
         "
         :linethrough="data.isOverridden"
         :modelValue="displayValue"
-        placeholder="Value"
+        :placeholder="t('client.request.value')"
         :type="typeValue"
         withFakeData
         @navigate="(route) => emit('navigate', route)"
@@ -234,7 +237,7 @@ const handleUpdateRow = (
             v-if="data.globalRoute !== undefined"
             class="text-c-2 hover:text-c-1 hover:bg-b-2 z-context -mr-0.5 h-fit"
             :icon="ScalarIconGlobe"
-            label="Global cookies are shared across the whole workspace. Click to navigate."
+            :label="t('client.request.globalCookiesHint')"
             size="xs"
             tooltip="top"
             variant="ghost"
@@ -276,7 +279,7 @@ const handleUpdateRow = (
             size="sm"
             variant="outlined"
             @click="emit('uploadFile')">
-            <span>Select File</span>
+            <span>{{ t('client.request.selectFile') }}</span>
             <ScalarIcon
               class="ml-1"
               icon="Upload"

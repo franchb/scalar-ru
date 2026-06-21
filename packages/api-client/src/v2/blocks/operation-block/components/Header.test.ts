@@ -1,3 +1,5 @@
+import { createI18n } from '@scalar/i18n/core'
+import { I18N_SYMBOL } from '@scalar/i18n/vue'
 import { createWorkspaceEventBus } from '@scalar/workspace-store/events'
 import type { XScalarEnvironment } from '@scalar/workspace-store/schemas/extensions/document/x-scalar-environments'
 import { mount } from '@vue/test-utils'
@@ -99,5 +101,29 @@ describe('Header', () => {
     const props = addressBar.props() as any
     expect(props.method).toBe('put')
     expect(props.path).toBe('/animals')
+  })
+
+  it('renders Close Client sr-only text in Russian when Russian i18n is provided', () => {
+    const ruI18n = createI18n({
+      locale: 'ru',
+      messages: {
+        ru: {
+          'client.closeClient': 'Закрыть клиент',
+        },
+      },
+    })
+
+    const wrapper = mount(Header, {
+      props: { ...defaultProps, layout: 'modal' },
+      global: {
+        provide: {
+          [I18N_SYMBOL as unknown as string]: ruI18n,
+        },
+      },
+    })
+
+    const srSpans = wrapper.findAll('span.sr-only')
+    const texts = srSpans.map((s) => s.text())
+    expect(texts.some((text) => text === 'Закрыть клиент')).toBe(true)
   })
 })

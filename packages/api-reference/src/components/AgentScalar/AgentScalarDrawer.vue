@@ -60,7 +60,7 @@ const AgentScalarChatInterface = defineAsyncComponent(
       <ScalarIconButton
         class="agent-scalar-exit-button absolute top-2 right-2"
         :icon="ScalarIconX"
-        :label="t('agent.close')"
+        :label="t('client.closeClient')"
         weight="bold"
         @click="agentContext?.closeAgent()" />
     </div>

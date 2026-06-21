@@ -67,7 +67,6 @@ export const ru: LocaleCatalog = {
   'schema.default': 'По умолчанию',
   'clientSelector.selectAll': 'Выбрать из всех клиентов',
   'clientSelector.more': 'Ещё',
-  'agent.close': 'Закрыть клиент',
   'schema.example': 'Пример',
   'schema.examples': 'Примеры',
   'schema.showSchema': 'Показать схему',
@@ -76,4 +75,13 @@ export const ru: LocaleCatalog = {
   'client.addressBar.path': 'Путь',
   'client.copyUrl': 'Скопировать URL',
   'client.send': 'Отправить',
+  'client.closeClient': 'Закрыть клиент',
+  'client.request.key': 'Ключ',
+  'client.request.value': 'Значение',
+  'client.request.variables': 'Переменные',
+  'client.request.globalCookiesHint':
+    'Глобальные cookie используются во всём рабочем пространстве. Нажмите, чтобы перейти.',
+  'client.operationSettings': 'Настройки операции',
+  'client.response': 'Ответ',
+  'client.request.selectFile': 'Выбрать файл',
 }
